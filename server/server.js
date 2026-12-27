@@ -7,10 +7,12 @@ import { initSocket } from './sockets/socket.js';
 async function startServer() {
   try {
     await connectDB(env.MONGO_URI);
-    console.log(`[DB] Connected to MongoDB: ${env.MONGO_URI}`);
+
+    console.log('[DB] Connected to MongoDB successfully');
 
     const app = createApp();
     const httpServer = http.createServer(app);
+
     initSocket(httpServer);
 
     httpServer.listen(env.PORT, () => {
@@ -18,6 +20,7 @@ async function startServer() {
       console.log(`[StoreConnect] Socket.IO active | Allowed origins: ${env.CLIENT_ORIGIN}`);
       console.log(`[StoreConnect] Optional AI service URL: ${env.AI_SERVICE_URL}`);
     });
+
   } catch (err) {
     console.error('[StoreConnect] Fatal startup error:', err.message);
     process.exit(1);
