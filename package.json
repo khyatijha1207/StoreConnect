@@ -1,0 +1,17 @@
+{
+  "name": "storeconnect",
+  "version": "1.0.0",
+  "description": "AI-Assisted Hyperlocal Grocery Marketplace with Smart Price Comparison and Inventory Management",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "start:server": "npm start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "setup:superadmin": "npm run setup:superadmin --prefix server",
+    "seed:catalog": "npm run seed:catalog --prefix server",
+    "test:server": "npm test --prefix server",
+    "test:ai": "python -m pytest ai-service/tests -v"
+  }
+}
